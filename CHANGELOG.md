@@ -370,12 +370,13 @@ description the README at this entry's commit would become.
   red."** The comment above the jobs, from `9ada7a1` (2026-10-29T00:51:42Z),
   the commit that published the tree. Read dead 2026-11-28 against the `main`
   branch's rules, `gh api repos/catincloud-labs/ration/rules/branches/main`,
-  whose required status checks are `markdown`, `closing keywords`,
-  `power of ten`, `pr-hygiene` and `tests`: a required context that never
-  reports never passes, so a pull request waits on it rather than merging.
-  The comment now says a rename leaves every pull request waiting, names
-  `power of ten` among the required jobs, and says a rename edits the ruleset
-  in the same change.
+  whose required status checks are `markdown` and `closing keywords`
+  (organisation ruleset 20265561), `power of ten` (27802318), `pr-hygiene`
+  (21754461) and `tests` (20301271), each with no bypass actor: a required
+  context that never reports never passes, so a pull request waits on it
+  rather than merging. The comment now says a rename leaves every pull request
+  waiting, names `power of ten` among the required jobs, and says a rename
+  edits the organisation ruleset that requires it, in step with the rename.
 
 ### The power of ten job
 
