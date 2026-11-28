@@ -241,7 +241,18 @@ description the README at this entry's commit would become.
   commit leaves, where `.github/workflows/publish.yml` runs on every pull
   request and on a signed `v*` tag, from this tree like the other three (#24).
   The sentence now names all four.
-
+- **"Rename one and the gate goes quiet rather than red."** The bullet on the
+  required job names, under *Repo conventions*, from `9ada7a1`
+  (2026-10-29T00:51:42Z), the commit that published the tree. Read dead
+  2026-11-28 against the `main` branch's rules,
+  `gh api repos/catincloud-labs/ration/rules/branches/main`, whose required
+  status checks are `markdown` and `closing keywords` (organisation ruleset
+  20265561), `power of ten` (27802318), `pr-hygiene` (21754461) and `tests`
+  (20301271), each with no bypass actor: a required context that never
+  reports never passes, so a pull request waits on it rather than merging.
+  The bullet now says a rename leaves every pull request waiting, adds
+  `power of ten` to the names it lists, and says a rename edits the
+  organisation ruleset that requires the job, in step with it.
 
 ### Deliberately absent
 
