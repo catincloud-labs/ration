@@ -7,8 +7,11 @@ name: pr-hygiene
 #
 # The job id below MUST stay `pr-hygiene`. It is a required status check, and
 # a required check is matched by its context string: a rename does not fail --
-# the check simply never reports, and a check that never reports never blocks
-# a merge.
+# the required context simply never reports, and a required check that never
+# reports never passes, so every pull request then waits on it. The gate would
+# go stuck rather than red. Renaming it means editing, in step with the rename,
+# the organisation ruleset that requires it, which is shared with every
+# repository it targets.
 #
 # The two checkers it runs are byte-identical copies under `scripts/`, held
 # unmodified for the reason the head of `checks.yml` gives. Each one's

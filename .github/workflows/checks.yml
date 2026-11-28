@@ -23,11 +23,16 @@ permissions:
   # agrees with a trailer claiming nothing.
   issues: read
 
-# The job names below are load-bearing. `markdown`, `closing keywords` and
-# `tests` are required status checks, and a required check is matched by its
-# context string and nothing else. A rename does not fail -- the check simply
-# never reports, and a check that never reports never blocks a merge. The gate
-# goes quiet rather than red.
+# The job names below are load-bearing. `markdown`, `closing keywords`,
+# `tests` and `power of ten` are required status checks, and a required check
+# is matched by its context string and nothing else. A rename does not fail --
+# the required context simply never reports, and a required check that never
+# reports never passes, so every pull request then waits on it. The gate would
+# go stuck rather than red.
+#
+# Renaming one means editing, in step with the rename, the organisation
+# ruleset that requires it. That ruleset is not this repository's: it is shared
+# with every repository it targets, so its context changes for all of them.
 #
 # EVERY CHECK HERE RUNS FROM THIS REPOSITORY'S OWN TREE. The guards under
 # `scripts/` are byte-identical copies of checkers maintained in a private

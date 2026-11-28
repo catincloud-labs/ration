@@ -298,9 +298,13 @@ heading of its own, after the block.
     to suit local taste is reported as drifted. Each one's self-test runs
     before it in CI, so a green job means the guard was seen to reject that
     run.
-  - The job names `markdown`, `closing keywords`, `tests` and `pr-hygiene` are
-    the literal strings the required checks match. Rename one and the gate
-    goes quiet rather than red.
+  - The job names `markdown`, `closing keywords`, `tests`, `power of ten` and
+    `pr-hygiene` are the literal strings the required checks match. Rename one
+    and its required context never reports, and a required check that never
+    reports never passes, so every pull request waits on it: the gate goes
+    stuck rather than red. A rename edits, in step with it, the organisation
+    ruleset that requires the job, which is shared with every repository it
+    targets.
   - The `tests` job runs the suite against a real Postgres with
     `RATION_REQUIRE_POSTGRES=1`, so a run that lost the only real store is red
     rather than green on fakes.
