@@ -242,6 +242,7 @@ description the README at this entry's commit would become.
   request and on a signed `v*` tag, from this tree like the other three (#24).
   The sentence now names all four.
 
+
 ### Deliberately absent
 
 - **"A backend is added to `CASES` in `tests/support/backends.py` and runs
@@ -360,6 +361,21 @@ description the README at this entry's commit would become.
   `release.yml` no longer starts on a tag (#24). The header now says this file
   builds nothing and pushes nothing to a registry, and that the GitHub release
   carries no files of its own.
+
+## .github/workflows/pr-hygiene.yml
+
+### The job id
+
+- **"a rename does not fail -- the check simply never reports, and a check
+  that never reports never blocks a merge."** The header comment on the
+  `pr-hygiene` job id, from `9ada7a1` (2026-10-29T00:51:42Z), the commit that
+  published the tree. Read dead 2026-11-28 against the `main` branch's rules,
+  `gh api repos/catincloud-labs/ration/rules/branches/main`, which require
+  `pr-hygiene` through organisation ruleset 21754461, with no bypass actor: a
+  required context that never reports never passes, so a pull request waits
+  on it rather than merging. The comment now says a rename leaves every pull
+  request waiting, and that a rename edits the organisation ruleset that
+  requires the job, in step with it.
 
 ## .github/workflows/checks.yml
 
