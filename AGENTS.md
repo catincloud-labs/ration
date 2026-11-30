@@ -7,24 +7,20 @@ edges. **This is a code repository, and the rules follow from that.**
 
 The coordination substrate and the lease service built on it. **A wrong claim
 here fails a test rather than misleading a reader**, so the burden of evidence
-sits on the suite, not on the prose.
-
-That cuts the other way too. **A green suite here means the things it checks
-are true, and nothing else.** A control observed only to pass has not been
-shown to be a control.
+sits on the suite, not on the prose. The converse holds too: **a green suite
+here means the things it checks are true, and nothing else.**
 
 ## The rule that matters most here
 
 **A conformance suite that cannot reject is not a suite.**
 
 Every property the contract states must have an implementation that violates
-**exactly that property** and is expected to fail. If a violating implementation
-passes, the property is not being tested, and the suite is measuring nothing
-while reporting success.
+**exactly that property** and is expected to fail. A property whose violator
+passes is not being tested: the suite measures nothing and reports success.
 
-- **Add the violating implementation in the same change as the property.** Not
-  afterwards: afterwards never comes, and a property with no violator looks
-  identical to one with a violator that silently passes.
+- **Add the violating implementation in the same change as the property.**
+  Afterwards never comes, and a property with no violator looks identical to
+  one whose violator silently passes.
 - **A new backend does not get its own tests.** It runs the existing suite. If
   it needs a special case to pass, either the contract is wrong or the backend
   does not qualify; both are findings, and neither is fixed by a fixture.
@@ -37,8 +33,8 @@ disagree, the suite is the contract**, and the README is the thing to fix.
 
 - **A change to what the suite decides changes the README in the same pull
   request.** The README describes the mechanism and the reasons the suite
-  demonstrates, where a violator that fails is the reason a reader can run, so
-  it moves when the suite moves and at no other time.
+  demonstrates, a failing violator being a reason a reader can run, so it
+  moves when the suite moves and at no other time.
 - **The prose promises nothing the suite does not show:** no guarantee, no
   support commitment, no measurement taken on anyone's deployment. A store's
   guarantee is shown by running the suite against that store.
@@ -68,8 +64,9 @@ moves stand behind that rule, each paid for in this organisation:
 
 ## Change workflow
 
-- **Branch per change** off `main`. Never commit to `main` directly; a ruleset
-  enforces this, so a direct push is refused rather than discouraged.
+- **Branch per change** off `main`. Never commit to `main` directly: a ruleset
+  refuses a direct push.
+- Open the PR as a draft, with `gh pr create --draft`.
 - **Conventional commits** (`feat:`, `fix:`, `test:`, `docs:`, `chore:`) with a
   body explaining why.
 - **A title is a git artifact. PR and issue titles take the commit form:**
@@ -95,30 +92,29 @@ moves stand behind that rule, each paid for in this organisation:
     request is retitled rather than a pushed commit amended. Ruled by the owner
     from 2026-10-08 to 2026-10-10. In practice titles run about 70 characters,
     and measuring the length before creating one catches a title over the cap.
-- Open the PR as a draft, with `gh pr create --draft`.
 - **A pull request carries exactly one `deploy:` label, and here it is
-  required.** The label says what merging does to a running system, which is a
-  fact about the change. None is unclassified and reads red; two is two claims
-  about one merge and reads red. A merge here deploys nothing, so `deploy:none`
-  is the usual value; which value fits is in each label's description, not in
-  this file. The `review:` clock is applied by hand and read by no guard.
+  required.** The label states what merging does to a running system. None is
+  unclassified and two is two claims about one merge; both read red. A merge
+  here deploys nothing, so `deploy:none` is the usual value; each label's
+  description, not this file, says which value fits. The `review:` clock is
+  applied by hand and read by no guard.
   - Checked by the `pr-hygiene` job (`.github/workflows/pr-hygiene.yml`,
-    `scripts/check_deploy_label.py`, its self-test first), which is a required
-    check, so a pull request without the label cannot merge.
-  - The remedy for a red is to apply the label: the workflow listens for
-    `labeled` and `unlabeled`, so the job re-runs by itself. The red run stays
-    on the commit beside the green one; read the latest run of the job.
+    `scripts/check_deploy_label.py`, its self-test first), a required check:
+    a pull request without the label cannot merge.
+  - On a red, apply the label: the workflow listens for `labeled` and
+    `unlabeled` and re-runs the job by itself. The red run stays on the commit
+    beside the green one, so read the job's latest run.
   - Applying a label takes triage access, so a pull request from a fork reads
     red on that step until the maintainer labels it. That red is expected.
   - Dependabot is exempt by author, and the exemption prints its closing
     condition at every firing: a `labels:` key in `.github/dependabot.yml`.
   - **The template's label line is a shared line with its link sentence cut,
-    and nothing else changed.** The shared label line ends with a link to a
-    private record. A reader of this repository cannot follow that link, so
-    here the line ends after its first sentence. The line beneath it is this
-    repository's own: its two values, and what a contributor from a fork should
-    expect. Do not re-add the link, and do not merge the two lines: the first
-    stays a byte-identical prefix of the shared one.
+    and nothing else changed.** The shared line ends with a link to a private
+    record that a reader of this repository cannot follow, so here it ends
+    after its first sentence. The line beneath it is this repository's own: its
+    two values, and what a contributor from a fork should expect. Do not re-add
+    the link or merge the two lines: the first stays a byte-identical prefix of
+    the shared one.
   - Check a label set before uploading:
     `python scripts/check_deploy_label.py --labels-json '["deploy:none"]'`.
 - **Never put a `close` / `fix` / `resolve` verb immediately before `#N`** in a
@@ -276,35 +272,32 @@ heading of its own, after the block.
 - **No tool-specific configuration is tracked.** Governance lives in this file,
   which every tool reads. `.claude/` stays in `.gitignore` so machine-local
   state cannot arrive by accident; it is not a place to put anything shared.
-  `CLAUDE.md` at the root **is** tracked and is only an `@AGENTS.md` import,
-  which is how this file reaches a tool that does not read it by name. Do not
-  copy rules into it: two copies of a rule is one rule and one stale claim.
+  `CLAUDE.md` at the root **is** tracked, as only an `@AGENTS.md` import, so
+  this file reaches a tool that does not read it by name. Do not copy rules
+  into it: two copies of a rule is one rule and one stale claim.
 - **Every CI check runs from this tree.** `.github/workflows/checks.yml`,
-  `pr-hygiene.yml`, `release.yml` and `publish.yml` are local jobs. The guards
-  the first two run live under `scripts/`; the release tag verifier and version
-  check are `.github/release/verify-tag.sh` and
-  `.github/release/check-version.sh`, written here and copied from nowhere. So
-  are the stranger-shaped projects and their runner under `.github/strangers/`,
-  which the `installed wheel` job runs against the wheel built at the head.
-  `publish.yml`'s `build` job runs the same runner against the wheel it hands
-  to an upload. The provenance check and its refusal arms, and the read-back
-  after an upload and its refusal arms, are
-  `.github/release/check-provenance.py`, `provenance-arms.py`, `read-back.sh`
-  and `read-back-arms.sh`, written here too.
+  `pr-hygiene.yml`, `release.yml` and `publish.yml` are local jobs, and the
+  guards the first two run live under `scripts/`. Written here and copied from
+  nowhere: the release tag verifier and version check,
+  `.github/release/verify-tag.sh` and `.github/release/check-version.sh`; the
+  provenance check, the read-back after an upload and the refusal arms of
+  each, `.github/release/check-provenance.py`, `provenance-arms.py`,
+  `read-back.sh` and `read-back-arms.sh`; and the stranger-shaped projects and
+  their runner under `.github/strangers/`, which the `installed wheel` job runs
+  against the wheel built at the head and `publish.yml`'s `build` job runs
+  against the wheel it hands to an upload.
   - The guards under `scripts/` (and `.github/markdownlint.json`) are
     **byte-identical copies** of checkers maintained in a private repository,
-    which a public repository's workflow cannot call. They are compared
-    against their source from that side, so never edit one here: a copy edited
-    to suit local taste is reported as drifted. Each one's self-test runs
-    before it in CI, so a green job means the guard was seen to reject that
-    run.
+    which a public repository's workflow cannot call. Never edit one here: they
+    are compared against their source from that side, and a copy edited to
+    suit local taste is reported as drifted. Each one's self-test runs before
+    it in CI, so a green job means the guard was seen to reject that run.
   - The job names `markdown`, `closing keywords`, `tests`, `power of ten` and
-    `pr-hygiene` are the literal strings the required checks match. Rename one
-    and its required context never reports, and a required check that never
-    reports never passes, so every pull request waits on it: the gate goes
-    stuck rather than red. A rename edits, in step with it, the organisation
-    ruleset that requires the job, which is shared with every repository it
-    targets.
+    `pr-hygiene` are the literal strings the required checks match. A renamed
+    job's required context never reports, so it never passes and every pull
+    request waits on it: the gate goes stuck rather than red. A rename edits,
+    in step with it, the organisation ruleset that requires the job, which is
+    shared with every repository it targets.
   - The `tests` job runs the suite against a real Postgres with
     `RATION_REQUIRE_POSTGRES=1`, so a run that lost the only real store is red
     rather than green on fakes.
