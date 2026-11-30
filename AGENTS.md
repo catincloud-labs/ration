@@ -115,10 +115,10 @@ moves stand behind that rule, each paid for in this organisation:
   - **The template's label line is a shared line with its link sentence cut,
     and nothing else changed.** The shared label line ends with a link to a
     private record. A reader of this repository cannot follow that link, so
-    here the line ends after its first sentence. The line beneath it is this repository's own: its two values,
-    and what a contributor from a fork should expect. Do not re-add the link,
-    and do not merge the two lines: the first stays a byte-identical prefix of
-    the shared one.
+    here the line ends after its first sentence. The line beneath it is this
+    repository's own: its two values, and what a contributor from a fork should
+    expect. Do not re-add the link, and do not merge the two lines: the first
+    stays a byte-identical prefix of the shared one.
   - Check a label set before uploading:
     `python scripts/check_deploy_label.py --labels-json '["deploy:none"]'`.
 - **Never put a `close` / `fix` / `resolve` verb immediately before `#N`** in a
@@ -281,14 +281,14 @@ heading of its own, after the block.
   copy rules into it: two copies of a rule is one rule and one stale claim.
 - **Every CI check runs from this tree.** `.github/workflows/checks.yml`,
   `pr-hygiene.yml`, `release.yml` and `publish.yml` are local jobs. The guards
-  the first two run live under `scripts/`; the release tag verifier and
-  version check are `.github/release/verify-tag.sh` and
+  the first two run live under `scripts/`; the release tag verifier and version
+  check are `.github/release/verify-tag.sh` and
   `.github/release/check-version.sh`, written here and copied from nowhere. So
-  are the stranger-shaped projects and their runner under
-  `.github/strangers/`, which the `installed wheel` job runs against the wheel
-  built at the head. `publish.yml`'s `build` job runs the same runner against
-  the wheel it hands to an upload. The provenance check and its refusal arms,
-  and the read-back after an upload and its refusal arms, are
+  are the stranger-shaped projects and their runner under `.github/strangers/`,
+  which the `installed wheel` job runs against the wheel built at the head.
+  `publish.yml`'s `build` job runs the same runner against the wheel it hands
+  to an upload. The provenance check and its refusal arms, and the read-back
+  after an upload and its refusal arms, are
   `.github/release/check-provenance.py`, `provenance-arms.py`, `read-back.sh`
   and `read-back-arms.sh`, written here too.
   - The guards under `scripts/` (and `.github/markdownlint.json`) are
@@ -315,9 +315,8 @@ heading of its own, after the block.
   under `scripts/` are class B, at ceiling 15 and 60 statements; their
   self-tests there, `scripts/test_*.py`, are test paths and so class C.
   `tests/` is class C at ceiling 15, and so are the suite's `test_*.py` modules
-  and its
-  `conftest.py` under `src/ration/conformance/`, which the check reads as test
-  paths wherever they sit.
+  and its `conftest.py` under `src/ration/conformance/`, which the check reads
+  as test paths wherever they sit.
   - **Rules 3 and 5 are read by the suite, and `power-of-ten.json` at the root
     names the check for each.** The `power of ten` job refuses a declaration
     whose check does not resolve, but it cannot see a read that was never
@@ -331,11 +330,10 @@ heading of its own, after the block.
       `raise`, is read by `tests/test_load_time_checks.py`, one planted wrong
       fact per check. There a load-time check anywhere under `src/ration` with
       no plant is red, counted from the modules' own source with `ast`.
-  - The check is the **one reader of
-  suppressions**: a deviation is a `noqa` or a `type: ignore[code]` that names
-  the rule with its reason on the same line, and one that is unused or gives no
-  reason is red. No baseline marker stands in this tree, and the ratchet
-  refuses the first one added.
+  - The check is the **one reader of suppressions**: a deviation is a `noqa` or
+    a `type: ignore[code]` that names the rule with its reason on the same
+    line, and one that is unused or gives no reason is red. No baseline marker
+    stands in this tree, and the ratchet refuses the first one added.
 - **Markdown is linted** with `.github/markdownlint.json`, a copy of a shared
   default. `MD013` (line length) and `MD041` (first line must be an H1) are off
   deliberately. It lives under `.github/` rather than at the root, where it
