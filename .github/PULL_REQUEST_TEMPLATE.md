@@ -50,18 +50,13 @@ answer and an unusual one.
 ## Issue references
 
 <!--
-A closing verb immediately followed by `#N` auto-closes that issue on merge,
-whether or not you meant it, and backticks do not protect it - only adjacency
-fires. "Part of #N" and "refs #N" are safe. Do not hunt for a gentler verb: the
+The rule on a closing verb immediately before `#N`, in this body and in the
+title, is in `AGENTS.md`, *Change workflow*. Do not hunt for a gentler verb: the
 words for fixing a bug are the reserved set, so a paraphrase lands on another
 one. Break the adjacency instead.
 
 When you DO mean to close something, list the exact set in `Autoclose:` so the
 effect is stated rather than inferred.
-
-The title is scanned too. It becomes the squash commit's subject and holds no
-trailer, so a closing verb before a number there is refused even when you mean
-it: the close goes in this body instead.
 -->
 
 Part of #
