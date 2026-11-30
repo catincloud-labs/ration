@@ -50,10 +50,13 @@ answer and an unusual one.
 ## Issue references
 
 <!--
-The closing-verb rule, for this body and for the title, is in `AGENTS.md`,
-*Change workflow*. Do not hunt for a gentler verb: the words for fixing a bug
-are the reserved set, so a paraphrase lands on another one. Break the adjacency
-instead.
+The rule on a closing verb immediately before `#N`, in this body and in the
+title, is in `AGENTS.md`, *Change workflow*. Do not hunt for a gentler verb: the
+words for fixing a bug are the reserved set, so a paraphrase lands on another
+one. Break the adjacency instead.
+
+When you DO mean to close something, list the exact set in `Autoclose:` so the
+effect is stated rather than inferred.
 -->
 
 Part of #

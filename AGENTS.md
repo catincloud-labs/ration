@@ -33,8 +33,8 @@ disagree, the suite is the contract**, and the README is the thing to fix.
 
 - **A change to what the suite decides changes the README in the same pull
   request.** The README describes the mechanism and the reasons the suite
-  demonstrates, a failing violator being a reason a reader can run, so it
-  moves when the suite moves and at no other time.
+  demonstrates, where a violator that fails is the reason a reader can run, so
+  it moves when the suite moves and at no other time.
 - **The prose promises nothing the suite does not show:** no guarantee, no
   support commitment, no measurement taken on anyone's deployment. A store's
   guarantee is shown by running the suite against that store.
@@ -93,11 +93,11 @@ moves stand behind that rule, each paid for in this organisation:
     from 2026-10-08 to 2026-10-10. In practice titles run about 70 characters,
     and measuring the length before creating one catches a title over the cap.
 - **A pull request carries exactly one `deploy:` label, and here it is
-  required.** The label states what merging does to a running system. None is
-  unclassified and two is two claims about one merge; both read red. A merge
-  here deploys nothing, so `deploy:none` is the usual value; each label's
-  description, not this file, says which value fits. The `review:` clock is
-  applied by hand and read by no guard.
+  required.** The label states what merging does to a running system, a fact
+  about the change. None is unclassified and two is two claims about one
+  merge; both read red. A merge here deploys nothing, so `deploy:none` is the
+  usual value; each label's description, not this file, says which value fits.
+  The `review:` clock is applied by hand and read by no guard.
   - Checked by the `pr-hygiene` job (`.github/workflows/pr-hygiene.yml`,
     `scripts/check_deploy_label.py`, its self-test first), a required check:
     a pull request without the label cannot merge.
