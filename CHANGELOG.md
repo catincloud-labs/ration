@@ -193,6 +193,25 @@ description the README at this entry's commit would become.
   note of what changed, and the visible dated note applies once a pull
   request has left draft. The sentence now says so.
 
+- **`It does not merge, deploy or widen a token's reach without the owner's
+  word in that session.`** The second sentence of *A session opens the pull
+  request and stops*, in the subsection the organisation's repositories keep
+  byte-identical. It stood there from `9ada7a1` (2026-10-29T00:51:42Z), the
+  commit that published the tree. Read dead 2026-12-02 against the owner's
+  ruling that a merge is never a session's act: every session now acts as
+  the organisation's own GitHub App, whose merge GitHub refuses, and the
+  owner runs the merge from a login no session holds. The bullet now says
+  so.
+- **``Leaving draft removes the last lock GitHub enforces against an
+  `--admin` merge of a green pull request, so after it the guard is the
+  owner's word to merge and the permission layer.``** The last sentence of
+  *A pull request leaves draft when its code is ready*, in the same
+  subsection. It stood there from `9ada7a1` (2026-10-29T00:51:42Z). Read
+  dead 2026-12-02 against the same ruling: GitHub refuses a session's merge
+  whether or not the pull request is a draft. The sentence now says the
+  draft flag is the last lock against the owner's merge, and that a session
+  cannot merge in either state.
+
 ### The README describes; the suite decides
 
 - **"The contract is stated in `src/ration/contract.py` and decided by
