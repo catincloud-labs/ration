@@ -319,6 +319,14 @@ description the README at this entry's commit would become.
   `~/.claude/CLAUDE.md` sits in the working directory or above it. The clause now says the import
   reaches a Claude Code session started at the root, whatever
   `CLAUDE.md`-family files sit on its path.
+- **"as only an `@AGENTS.md` import and one sentence pointing at
+  `AGENTS.md`"** The middle of the same sentence, in this wording from
+  `b7fb15a` (2026-12-01T17:03:33Z); the phrase "as only an `@AGENTS.md`
+  import" stood there from `8397090` (2026-11-30T18:32:26Z). Read dead
+  2026-12-02 against `CLAUDE.md` as this entry's commit leaves it, and as it
+  stood at both of those commits: before the import, the file holds two
+  paragraphs, on why it exists and on the import not being a copy. The
+  sentence now names all three parts.
 
 ## CLAUDE.md
 
