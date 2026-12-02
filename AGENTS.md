@@ -273,9 +273,11 @@ after the block.
 - **No tool-specific configuration is tracked.** Governance lives in this file,
   which every tool reads. `.claude/` stays in `.gitignore` so machine-local
   state cannot arrive by accident; it is not a place to put anything shared.
-  `CLAUDE.md` at the root **is** tracked, as only an `@AGENTS.md` import and one sentence pointing at `AGENTS.md`, so
-  this file reaches a tool that does not read it by name. Do not copy rules
-  into it: two copies of a rule is one rule and one stale claim.
+  `CLAUDE.md` at the root **is** tracked: an `@AGENTS.md` import, two
+  paragraphs before it saying why, and one sentence after it pointing at
+  `AGENTS.md`. So this file reaches a Claude Code session started at the root,
+  whatever `CLAUDE.md`-family files sit on its path. Do not copy rules into
+  it: two copies of a rule is one rule and one stale claim.
 - **Every CI check runs from this tree.** `.github/workflows/checks.yml`,
   `pr-hygiene.yml`, `release.yml` and `publish.yml` are local jobs, and the
   guards the first two run live under `scripts/`. Written here and copied from

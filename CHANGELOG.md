@@ -306,6 +306,45 @@ description the README at this entry's commit would become.
   sentence now says the title becomes the squash commit's subject; that it
   holds no trailer, and that a close you mean goes in the body, stands.
 
+### Repo conventions, the tool-specific configuration bullet
+
+- **"so this file reaches a tool that does not read it by name."** The end
+  of the sentence on `CLAUDE.md` in the bullet headed "No tool-specific
+  configuration is tracked", in this wording from `9ada7a1`
+  (2026-10-29T00:51:42Z), the commit that published the tree. Read dead
+  2026-12-02 against Claude Code's memory documentation,
+  <https://code.claude.com/docs/en/memory>:
+  Claude Code reads `AGENTS.md` by itself, by default only while no `CLAUDE.md`,
+  `.claude/CLAUDE.md` or `CLAUDE.local.md` other than the user's own
+  `~/.claude/CLAUDE.md` sits in the working directory or above it. The clause now says the import
+  reaches a Claude Code session started at the root, whatever
+  `CLAUDE.md`-family files sit on its path.
+- **"as only an `@AGENTS.md` import and one sentence pointing at
+  `AGENTS.md`"** The middle of the same sentence, in this wording from
+  `b7fb15a` (2026-12-01T17:03:33Z); the phrase "as only an `@AGENTS.md`
+  import" stood there from `8397090` (2026-11-30T18:32:26Z). Read dead
+  2026-12-02 against `CLAUDE.md` as this entry's commit leaves it, and as it
+  stood at both of those commits: before the import, the file holds two
+  paragraphs, on why it exists and on the import not being a copy. The
+  sentence now names all three parts.
+
+## CLAUDE.md
+
+### Why this file exists
+
+- **"This file exists because Claude Code loads `CLAUDE.md` automatically
+  and does not load `AGENTS.md` - so without it, the rules that govern this
+  repo would sit in a file nothing reads."** The second sentence of the
+  file's first paragraph, in this wording from `9ada7a1`
+  (2026-10-29T00:51:42Z), the commit that published the tree. Read dead
+  2026-12-02 against Claude Code's memory documentation,
+  <https://code.claude.com/docs/en/memory>:
+  Claude Code reads `AGENTS.md` by itself, by default only while no `CLAUDE.md`,
+  `.claude/CLAUDE.md` or `CLAUDE.local.md` other than the user's own
+  `~/.claude/CLAUDE.md` sits in the working directory or above it. The paragraph now says so,
+  and says the import stays because one such file anywhere on a session's
+  path would otherwise turn the rules off.
+
 ## .githooks/commit-msg
 
 ### The header
