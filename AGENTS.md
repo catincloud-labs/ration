@@ -274,8 +274,8 @@ after the block.
   which every tool reads. `.claude/` stays in `.gitignore` so machine-local
   state cannot arrive by accident; it is not a place to put anything shared.
   `CLAUDE.md` at the root **is** tracked, as only an `@AGENTS.md` import and one sentence pointing at `AGENTS.md`, so
-  this file reaches Claude Code whatever `CLAUDE.md`-family files sit on a
-  session's path. Do not copy rules
+  this file reaches a Claude Code session started at the root, whatever
+  `CLAUDE.md`-family files sit on its path. Do not copy rules
   into it: two copies of a rule is one rule and one stale claim.
 - **Every CI check runs from this tree.** `.github/workflows/checks.yml`,
   `pr-hygiene.yml`, `release.yml` and `publish.yml` are local jobs, and the
