@@ -212,6 +212,19 @@ description the README at this entry's commit would become.
   draft flag is the last lock against the owner's merge, and that a session
   cannot merge in either state.
 
+- **`Rules for a session's own pull requests. The owner ruled the stop, who
+  runs the merge and its method, the commit trailer, the default against
+  closing, the cold review, when a pull request leaves draft, the
+  issue-correction rule and a value's one home; the rest is practice sessions
+  learned, mostly from corrected posts.`** The first two sentences of the
+  subsection's lead, in the subsection the organisation's repositories keep
+  byte-identical. The first stood there from `9ada7a1`
+  (2026-10-29T00:51:42Z), the commit that published the tree, and the second
+  in this wording from `b274a27` (2026-11-26T03:54:21Z). Read dead 2026-12-15
+  against the owner's ruling of 2026-12-15 on what a session cleans up after
+  its work: the subsection now holds that rule, which the first sentence left
+  out and the second called practice. The two sentences now name it.
+
 ### The README describes; the suite decides
 
 - **"The contract is stated in `src/ration/contract.py` and decided by
