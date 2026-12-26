@@ -135,6 +135,21 @@ SELECT COALESCE((SELECT version FROM ration_keys WHERE key = %(key)s), 0), false
 """
 
 
+#: What a caller is told when a connection does not open: the driver's error
+#: type, and not the driver's words. For an address it cannot use, the driver
+#: repeats the part it could not use, and an `@`, a space or a `%` left
+#: unencoded in a password makes that part of the password. An error from a
+#: connection that did open keeps its words: see `_execute`. Pinned by
+#: `tests/test_postgres_failed_connect.py`.
+_NOT_OPENED = (
+    "the connection did not open: {}. The driver's own words are withheld, "
+    "because they can quote the address, password included. Check that a "
+    "password in a postgresql:// address is percent-encoded, and that the "
+    "server is up and accepts it; psycopg.connect(address) gives the words, "
+    "where showing them is safe."
+)
+
+
 class _LostOnReuse(Unreachable):
     """The statement failed on a connection this call did not open.
 
@@ -248,14 +263,24 @@ class PostgresStore:
             conn = None
         reused = conn is not None
         if conn is None:
+            failure = ""
             try:
                 conn = psycopg.connect(dsn, autocommit=True, connect_timeout=5)
-            except psycopg.Error as exc:
+            except (psycopg.Error, UnicodeError) as exc:
+                # `UnicodeError` is an address the driver could not decode, or
+                # whose host it could not encode; the driver lets both through
+                # as they are.
+                failure = type(exc).__name__
+            if conn is None:
                 # Property 3, and the reason it is raised rather than
                 # returned. A caller that cannot reach the store has acquired
                 # nothing, and the one wrong thing to do here is hand back
                 # something that reads like an answer.
-                raise Unreachable(str(exc)) from exc
+                #
+                # Raised after the `except` block has ended, not inside it: a
+                # `raise` in there, `from None` included, leaves the driver's
+                # exception on `__context__`, and its words quote the address.
+                raise Unreachable(_NOT_OPENED.format(failure))
             self._local.conn = conn
             self._local.dsn = dsn
         return conn, reused
@@ -290,5 +315,11 @@ class PostgresStore:
             # Or it was lost long before the statement and this is only when
             # the client found out, which a reused connection cannot rule out.
             # Said in the type, and decided by the caller: see `read()`.
+            #
+            # The driver's words are kept here, unlike a failed connect's: this
+            # connection opened, so the address was usable, and what is said
+            # now is the server's message or the socket's. psycopg never
+            # reconnects by itself, so no second reading of the address can
+            # be in it.
             refusal = _LostOnReuse if reused else Unreachable
             raise refusal(str(exc)) from exc
