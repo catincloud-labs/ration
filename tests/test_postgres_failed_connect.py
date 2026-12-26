@@ -6,14 +6,14 @@ gives: property 3 asks that a store which cannot be reached raises
 is this backend's plumbing, and a store with no such address has nothing here to
 be judged on.
 
-**The driver quotes the address it could not use.** A password holding a `%`, a
-space or an `@` that was not percent-encoded makes an address the driver
-refuses, and its message repeats the part it refused, which is part of the
-password. A caller that logs the refusal, or ends in a traceback, would write
-that down. So a failed connect says the driver's error type and none of its
-words, and holds the driver's exception nowhere a traceback or a logger would
-find it: not as `__cause__`, and not as `__context__`, where `raise ... from
-None` leaves it.
+**The driver can quote part or all of an address it could not use.** A password
+holding a `%`, a space or an `@` that was not percent-encoded makes an address
+the driver refuses, and its message repeats the part it refused, which is part
+of the password. A caller that logs the refusal, or ends in a traceback, would
+write that down. So a failed connect says the driver's error type and none of
+its words, and holds the driver's exception nowhere a traceback or a logger
+would find it: not as `__cause__`, and not as `__context__`, where `raise ...
+from None` leaves it.
 
 No server is needed for that half: these addresses fail before anything is
 dialled. Where a connection has to open first, one is scripted.
@@ -27,6 +27,7 @@ pass, and the run would be red.
 
 from __future__ import annotations
 
+import traceback
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
@@ -216,18 +217,33 @@ def _chained(error: BaseException) -> Iterator[BaseException]:
             yield from _chained(linked)
 
 
-def _quoted(text: str) -> list[str]:
-    return [piece for piece in _PIECES if piece in text]
+def _quoted(refusal: Unreachable) -> list[str]:
+    """The pieces of the password in what the refusal itself prints: its message and its notes.
+
+    `chain=False` because what is chained to it is `nothing-is-chained`'s
+    question. A traceback prints this and the chain, and nothing else.
+    """
+    printed = "".join(traceback.format_exception(refusal, chain=False))
+    return [piece for piece in _PIECES if piece in printed]
 
 
 @_holds("the-message-withholds")
-def test_the_message_holds_no_piece_of_the_password(build: _Build) -> None:
-    assert _quoted(str(_refusal(build, _QUOTED))) == []
+@pytest.mark.parametrize(
+    "address",
+    [
+        # A `ProgrammingError`, raised where the address is parsed.
+        pytest.param(_QUOTED, id="percent"),
+        # An `OperationalError`, raised where the rest of the password is taken
+        # for a host name: `failed to resolve host 'fish@127.0.0.1'`.
+        pytest.param(_address("zebra@fish"), id="at"),
+    ],
+)
+def test_the_message_holds_no_piece_of_the_password(build: _Build, address: str) -> None:
+    assert _quoted(_refusal(build, address)) == []
 
 
 @_holds("nothing-is-chained")
 def test_the_drivers_exception_is_not_reachable_from_the_refusal(build: _Build) -> None:
-    # With the message clean, this is what makes a printed traceback clean too.
     assert [type(error).__name__ for error in _chained(_refusal(build, _QUOTED))] == []
 
 
@@ -253,7 +269,9 @@ def test_the_message_names_the_drivers_error_type(build: _Build) -> None:
 def test_an_address_the_driver_cannot_encode_or_decode_is_refused(
     build: _Build, password: str
 ) -> None:
-    _refusal(build, _address(password))
+    # A `UnicodeError` can keep the address out of its message and still hold it
+    # in its `repr`, and on `object`, so the refusal is searched here too.
+    assert _quoted(_refusal(build, _address(password))) == []
 
 
 # -- what is left alone ----------------------------------------------------

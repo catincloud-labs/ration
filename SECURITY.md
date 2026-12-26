@@ -37,9 +37,9 @@ assert that it is safe.
   bound parameters. A DSN can carry a credential; that credential is yours, and
   this package neither stores nor logs it.
   - **A connection that does not open** raises `Unreachable` with the driver's
-    error type and none of the driver's words, in the message or in a chained
-    exception, because for a DSN it cannot use the driver quotes part of it,
-    and that can be part of the password.
+    error type and none of the driver's words about that failure, in the
+    message or in a chained exception, because for a DSN it cannot use the
+    driver can quote part or all of it, password included.
     `tests/test_postgres_failed_connect.py` holds this.
   - **An error from a connection that did open** keeps the driver's words. They
     are the server's message or the socket's, not the DSN.
@@ -50,7 +50,8 @@ assert that it is safe.
     writes its words, a failed connect's among them, at `DEBUG`.
 - **`ration.duckdb_store` opens the database file you name.** It is a
   candidate the suite judges, and the README says why it cannot serve more
-  than one process.
+  than one process. Its errors keep the driver's words, which can quote
+  the path you name.
 - **No subprocesses, and no network calls of its own** beyond the store
   connection you configure. The runtime dependency list is empty.
 

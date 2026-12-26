@@ -137,16 +137,18 @@ SELECT COALESCE((SELECT version FROM ration_keys WHERE key = %(key)s), 0), false
 
 #: What a caller is told when a connection does not open: the driver's error
 #: type, and not the driver's words. For an address it cannot use, the driver
-#: repeats the part it could not use, and an `@`, a space or a `%` left
-#: unencoded in a password makes that part of the password. An error from a
-#: connection that did open keeps its words: see `_execute`. Pinned by
-#: `tests/test_postgres_failed_connect.py`.
+#: can quote part or all of it. An `@`, a space or a `%` left unencoded in a
+#: password makes the part it quotes part of the password, and a mistyped
+#: scheme, such as `postgre://`, makes it quote the whole address, however
+#: sound the password. An error from a connection that did open keeps its
+#: words: see `_execute`. Pinned by `tests/test_postgres_failed_connect.py`.
 _NOT_OPENED = (
     "the connection did not open: {}. The driver's own words are withheld, "
-    "because they can quote the address, password included. Check that a "
-    "password in a postgresql:// address is percent-encoded, and that the "
-    "server is up and accepts it; psycopg.connect(address) gives the words, "
-    "where showing them is safe."
+    "because they can quote part or all of the address, password included. "
+    "Check that an address written as a URL starts with exactly postgresql:// "
+    "or postgres://, that its password is percent-encoded, that the host, "
+    "port, database and password are right, and that the server is up. "
+    "psycopg.connect(address) gives the words, where showing them is safe."
 )
 
 
@@ -267,9 +269,10 @@ class PostgresStore:
             try:
                 conn = psycopg.connect(dsn, autocommit=True, connect_timeout=5)
             except (psycopg.Error, UnicodeError) as exc:
-                # `UnicodeError` is an address the driver could not decode, or
-                # whose host it could not encode; the driver lets both through
-                # as they are.
+                # `UnicodeError` is an address the driver could not encode, one
+                # it could not decode once percent-decoded, or a host name it
+                # could not encode for a lookup. The driver lets all three
+                # through as they are.
                 failure = type(exc).__name__
             if conn is None:
                 # Property 3, and the reason it is raised rather than
