@@ -432,7 +432,7 @@ def test_scripted_a_failed_redial_refuses(
     store = _store(build, monkeypatch, dialler)
     store.read("k")
 
-    with pytest.raises(Unreachable, match="connection refused"):
+    with pytest.raises(Unreachable, match="did not open: OperationalError"):
         store.read("k")
 
     assert dialler.dials == 2
